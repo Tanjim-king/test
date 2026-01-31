@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<p>Loading.....</p>
+    <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzAJokFHoUjs3g9jBRcemgOd5zL2zWuToQjX2-wdudXs5D3mHhJJT_BKewftdb8zTWveA/exec';
+
+fetch(API_URL, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json' // Important to tell the server it's JSON
+  },
+  body: JSON.stringify({ 
+    action: 'create', 
+    name: 'Alice', 
+    email: 'alice@test.com', 
+    password: 1234 
+  }),
+})
+.then(res => res.json())
+.then(data => {
+    // Update the <p> element with a message from the response
+    document.querySelector("p").innerHTML = `User created: ${data.name} (${data.email})`;
+})
+.catch(error => {
+    console.error('Error:', error);
+    document.querySelector("p").innerHTML = "Failed to create user.";
+});
+
+
+// // READ
+// fetch(API_URL + '?action=read')
+//   .then(res => res.json())
+//   .then(console.log);
+
+// // UPDATE
+// fetch(API_URL, {
+//   method: 'POST',
+//   body: JSON.stringify({ action: 'update', id: 2, name: 'Bob', email: 'bob@test.com' }),
+// }).then(res => res.json()).then(console.log);
+
+// // DELETE
+// fetch(API_URL, {
+//   method: 'POST',
+//   body: JSON.stringify({ action: 'delete', id: 2 }),
+// }).then(res => res.json()).then(console.log);
+
+    </script>
+</body>
+</html>
